@@ -27,7 +27,7 @@ async function readLocalModuleGraph(entry) {
 }
 
 test('loads local styles and application code without inline blocks', () => {
-  assert.match(html, /<link rel="stylesheet" href="styles\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="styles\.css(?:\?[^" ]+)?">/);
   assert.match(html, /<script type="module" src="app\.js"><\/script>/);
   assert.doesNotMatch(html, /<style>/);
   assert.doesNotMatch(html, /<script>\s/);
@@ -137,7 +137,7 @@ test('all local page assets exist', async () => {
     !reference.startsWith('#') && !reference.startsWith('http') && !reference.startsWith('//'));
 
   await Promise.all(localReferences.map((reference) =>
-    access(new URL(`../${reference}`, import.meta.url))));
+    access(new URL(`../${reference.split('?')[0]}`, import.meta.url))));
 });
 
 test('external links opened in a new tab prevent opener access', () => {
@@ -172,7 +172,7 @@ test('simple page has safe links, local assets, one landmark and no scripts', as
     assert.match(tag, /rel="[^"]*noopener[^"]*"/);
   }
   for (const match of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (!/^(https?:|#)/.test(match[1])) await access(new URL(match[1], pageUrl));
+    if (!/^(https?:|#)/.test(match[1])) await access(match[1].startsWith('/') ? new URL(`..${match[1]}`, import.meta.url) : new URL(match[1], pageUrl));
   }
 });
 

@@ -17,8 +17,10 @@ export function initDesktop() {
     if (win.hidden || win.classList.contains('maximized')) return;
     const rect = win.getBoundingClientRect();
     const bottom = desktopBottom();
-    const maxTop = Math.max(0, bottom - Math.min(240, bottom));
-    const top = Math.max(0, Math.min(rect.top, maxTop));
+    const compact = window.matchMedia('(max-width: 1000px), (max-height: 600px)').matches;
+    const minTop = compact ? Math.min(120, Math.max(0, bottom - 120)) : 0;
+    const maxTop = Math.max(minTop, bottom - Math.min(240, bottom));
+    const top = Math.max(minTop, Math.min(rect.top, maxTop));
     win.style.setProperty('--window-top', `${top}px`);
     if (win.style.left) {
       win.style.left = `${Math.max(0, Math.min(rect.left, window.innerWidth - rect.width))}px`;

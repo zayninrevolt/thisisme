@@ -5,23 +5,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ZayninRevolt | Windows 98 desktop</title>
-  <meta name="description" content="A tiny Windows 98–style link-in-bio page for TikTok, Instagram, YouTube, Spotify, Steam and Overwatch." />
+  <meta name="description" content="Zayn’s Windows 98 desktop: heat loss surveys, pipe and cylinder sizing, QR codes, socials, streams and games." />
   <link rel="icon" href="img/profile.png" />
   <link rel="canonical" href="https://justzayn.com/desktop/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ZayninRevolt — My Links" />
-  <meta property="og:description" content="Gamer, creator, and owner of this tiny cursed Windows 98 desktop. Click the icons, follow the links." />
+  <meta property="og:title" content="ZayninRevolt | Web apps, links &amp; games" />
+  <meta property="og:description" content="Working tools, social links, DokkaDoki and a tiny Windows 98 desktop." />
   <meta property="og:url" content="https://justzayn.com/desktop/" />
   <meta property="og:image" content="https://justzayn.com/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data: https://d15f34w2p8l1cc.cloudfront.net https://static.playoverwatch.com; style-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://overfast-api.tekrop.fr https://decapi.me https://justzayn.goatcounter.com; frame-src https://open.spotify.com https://player.twitch.tv; font-src 'self'; upgrade-insecure-requests">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=retro-home-1">
 </head>
 <body>
   <main class="desktop">
-    <h1 class="visually-hidden">ZayninRevolt — links, streams and games</h1>
+    <h1 class="visually-hidden">ZayninRevolt | links, streams and games</h1>
     <!-- Desktop icons -->
     <div class="icons">
       <!-- Overwatch: opens an in-page window instead of navigating away -->
@@ -76,6 +76,18 @@
           <span>Media Player</span>
         </div>
       </button>
+      <a class="icon-link" href="https://heatloss.justzayn.com/" target="_blank" rel="noopener">
+        <div class="icon"><img src="img/tool-heatloss.svg" alt=""><span>Heat loss survey</span></div>
+      </a>
+      <a class="icon-link" href="/pipe/" target="_blank" rel="noopener">
+        <div class="icon"><img src="img/tool-pipe.svg" alt=""><span>Pipe sizing</span></div>
+      </a>
+      <a class="icon-link" href="/cylinder/" target="_blank" rel="noopener">
+        <div class="icon"><img src="img/tool-cylinder.svg" alt=""><span>Cylinder sizing</span></div>
+      </a>
+      <a class="icon-link" href="/qr-generator/" target="_blank" rel="noopener">
+        <div class="icon"><img src="img/tool-qr.svg" alt=""><span>QR generator</span></div>
+      </a>
     </div>
     <div class="icons-fade" aria-hidden="true"></div>
     <div class="icons-hint" aria-hidden="true">Swipe →</div>
@@ -107,6 +119,15 @@
             <a class="btn-98" href="https://discord.com/users/531892280726913034" target="_blank" rel="noopener">Discord</a>
             <a class="btn-98" href="https://dokkadoki.co.uk" target="_blank" rel="noopener">DokkaDoki</a>
           </div>
+        </div>
+        <div class="group-box" id="tools">
+          <span class="group-title">Web apps</span>
+          <div class="links">
+            <a class="btn-98" href="https://heatloss.justzayn.com/" target="_blank" rel="noopener">Heat loss survey</a>
+            <a class="btn-98" href="/pipe/" target="_blank" rel="noopener">Pipe sizing</a>
+            <a class="btn-98" href="/cylinder/" target="_blank" rel="noopener">Cylinder sizing</a>
+            <a class="btn-98" href="/qr-generator/" target="_blank" rel="noopener">QR generator</a>
+          </div>
           <div class="status-bar">
             <a class="plain-link" href="/">Home</a>
             <a class="plain-link" href="links/">Simple links</a>
@@ -120,9 +141,9 @@
     <section class="window window-overwatch" id="owWin" role="region" aria-labelledby="owWinTitle" tabindex="-1" hidden>
       <div class="title-bar">
         <span class="title-icon" aria-hidden="true">🎮</span>
-        <div class="title-text" id="owWinTitle">Overwatch — Zayn</div>
+        <div class="title-text" id="owWinTitle">Overwatch | Zayn</div>
         <div class="title-controls">
-          <button class="control-btn" type="button" data-action="maximize" data-target="owWin" aria-label="Maximize Overwatch — Zayn" aria-pressed="false">▢</button>
+          <button class="control-btn" type="button" data-action="maximize" data-target="owWin" aria-label="Maximize Overwatch | Zayn" aria-pressed="false">▢</button>
           <button class="control-btn" type="button" data-action="close" data-target="owWin" aria-label="Close Overwatch window">✕</button>
         </div>
       </div>
@@ -131,7 +152,7 @@
           <div class="avatar ow-avatar" id="owAvatar"></div>
           <div>
             <div class="username" id="owName">Zayn</div>
-            <a class="ow-profile-link" id="owProfileLink" href="#" target="_blank" rel="noopener">View career profile ↗</a>
+            <a class="ow-profile-link" id="owProfileLink" href="https://overwatch.blizzard.com/en-us/career/Zayn-21529/" target="_blank" rel="noopener">View career profile ↗</a>
           </div>
         </div>
         <div class="group-box">
@@ -176,14 +197,14 @@
     <section class="window window-media" id="mpWin" role="region" aria-labelledby="mpWinTitle" tabindex="-1" hidden>
       <div class="title-bar">
         <span class="title-icon" aria-hidden="true">🎵</span>
-        <div class="title-text" id="mpWinTitle">Media Player — ZaynFM</div>
+        <div class="title-text" id="mpWinTitle">Media Player | ZaynFM</div>
         <div class="title-controls">
-          <button class="control-btn" type="button" data-action="maximize" data-target="mpWin" aria-label="Maximize Media Player — ZaynFM" aria-pressed="false">▢</button>
+          <button class="control-btn" type="button" data-action="maximize" data-target="mpWin" aria-label="Maximize Media Player | ZaynFM" aria-pressed="false">▢</button>
           <button class="control-btn" type="button" data-action="close" data-target="mpWin" aria-label="Close Media Player">✕</button>
         </div>
       </div>
       <section class="window-body">
-        <div class="mp-screen"><span>♪♪♪ NOW PLAYING — ZayninRevolt's Spotify playlist — crank it up ♪♪♪</span></div>
+        <div class="mp-screen"><span>♪♪♪ NOW PLAYING | ZayninRevolt's Spotify playlist | crank it up ♪♪♪</span></div>
         <a class="btn-98-small media-fallback" href="https://open.spotify.com/playlist/32JiIjyJ5ctyqG7LkSZaFA" target="_blank" rel="noopener">Open in Spotify</a>
         <iframe class="mp-embed" title="Spotify player" loading="lazy"
           data-src="https://open.spotify.com/embed/playlist/32JiIjyJ5ctyqG7LkSZaFA?utm_source=generator&theme=0"
@@ -195,9 +216,9 @@
     <section class="window window-twitch" id="twWin" role="region" aria-labelledby="twWinTitle" tabindex="-1" hidden>
       <div class="title-bar">
         <span class="title-icon" aria-hidden="true">📺</span>
-        <div class="title-text" id="twWinTitle">Twitch — zaynonfire</div>
+        <div class="title-text" id="twWinTitle">Twitch | zaynonfire</div>
         <div class="title-controls">
-          <button class="control-btn" type="button" data-action="maximize" data-target="twWin" aria-label="Maximize Twitch — zaynonfire" aria-pressed="false">▢</button>
+          <button class="control-btn" type="button" data-action="maximize" data-target="twWin" aria-label="Maximize Twitch | zaynonfire" aria-pressed="false">▢</button>
           <button class="control-btn" type="button" data-action="close" data-target="twWin" aria-label="Close Twitch stream">✕</button>
         </div>
       </div>
@@ -298,7 +319,7 @@
           <button class="dialog-close" id="aboutClose" type="button" aria-label="Close About ZayninRevolt">✕</button>
         </div>
         <div class="dialog-body">
-          <p><strong>ZayninRevolt</strong> – gamer, creator, and owner of this tiny cursed Windows 98 desktop.</p>
+          <p><strong>ZayninRevolt</strong>: gas building surveyor specialising in renewable technology, café owner, gamer and creator.</p>
           <p>Click the icons, follow the links, and try not to alt+F4 real life.</p>
         </div>
         <div class="dialog-buttons">

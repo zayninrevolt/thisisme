@@ -794,8 +794,8 @@
       .start-item, .btn-98-small { min-height: 44px; }
     }
 
-    @media (max-width: 600px) {
-      /* Icons become a horizontal scrolling strip across the top */
+    @media (max-width: 1000px), (max-height: 600px) {
+      /* Keep growing icon collections clear of windows on compact screens. */
       .icons {
         flex-direction: row;
         flex-wrap: nowrap;
