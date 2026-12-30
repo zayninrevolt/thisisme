@@ -827,6 +827,8 @@
         text-shadow: 1px 1px #000;
         pointer-events: none;
       }
+      /* Give links and native buttons the same top-aligned layout in the swipe row. */
+      .icons > .icon-link { display: flex; align-items: flex-start; }
       .icon { width: 76px; margin: 4px 2px; }
       .icon span { font-size: .68rem; }
       .window { --window-top: 130px; }

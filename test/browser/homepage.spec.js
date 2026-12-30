@@ -22,6 +22,30 @@ for(const [width,height] of [[320,568],[390,844],[430,932],[768,1024],[844,390],
   expect(errors).toEqual([]);
  });
 }
+for (const [width,height] of [[320,568],[390,844],[430,932],[844,390]]) {
+ test(`shortcut icons and labels align in one swipe row at ${width}x${height}`,async({browser})=>{
+  const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  try {
+   const page=await context.newPage();
+   await page.route('https://gc.zgo.at/**',r=>r.fulfill({contentType:'application/javascript',body:''}));
+   await page.route('https://decapi.me/**',r=>r.fulfill({contentType:'text/plain',body:'zaynonfire is offline'}));
+   for (const route of ['/','/desktop/']) {
+    await page.goto(route);
+    await expect(page.locator('#boot')).toBeHidden();
+    const shortcuts=page.locator('.icons .icon-link');
+    await expect(shortcuts.getByText('DokkaDoki',{exact:true})).toBeVisible();
+    const positions=await shortcuts.evaluateAll(items=>items.map(item=>({
+     label:item.querySelector('.icon span').textContent,
+     imageTop:item.querySelector('.icon img').getBoundingClientRect().top,
+     labelTop:item.querySelector('.icon span').getBoundingClientRect().top
+    })));
+    const [first]=positions;
+    expect(positions.filter(item=>item.imageTop!==first.imageTop||item.labelTop!==first.labelTop),route).toEqual([]);
+    for (const shortcut of await shortcuts.all()) await shortcut.click({trial:true,timeout:3000});
+   }
+  } finally { await context.close(); }
+ });
+}
 test('homepage windows, keyboard Start menu and game remain interactive',async({page})=>{
  await page.goto('/');await page.locator('#msIconLink').click();await expect(page.locator('#msWin')).toBeFocused();await expect(page.locator('#msGrid .ms-cell')).toHaveCount(81);
  await page.keyboard.press('Escape');await expect(page.locator('#msWin')).toBeHidden();
